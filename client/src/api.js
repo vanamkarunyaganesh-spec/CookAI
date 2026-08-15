@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const api = axios.create({ baseURL: "/api" });
+// In local dev, Vite proxies "/api" to localhost:5000.
+// In production, VITE_API_BASE points straight at the deployed backend.
+const baseURL = import.meta.env.VITE_API_BASE || "/api";
+const api = axios.create({ baseURL });
 
 export async function suggestFromIngredients({ ingredients, dietary, servings }) {
   const { data } = await api.post("/recipes/suggest", { ingredients, dietary, servings });
